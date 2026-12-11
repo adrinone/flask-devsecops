@@ -12,7 +12,7 @@ def client(tmp_path):
 def test_health_responde_200(client):
     respuesta = client.get("/health")
     assert respuesta.status_code == 200
-    assert respuesta.get_json() == {"status": "roto"}
+    assert respuesta.get_json() == {"status": "ok"}
 
 
 def test_alta_de_herramienta_aparece_en_la_lista(client):
