@@ -6,7 +6,11 @@
   <title>Herramientas de ciberseguridad</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1b2430; }
-    h1 { margin-bottom: .2rem; }
+    header.banda { background: #0b5cad; color: #fff; padding: 1.2rem 1.5rem; border-radius: 10px; }
+    header.banda h1 { margin: 0 0 .2rem; }
+    header.banda p { margin: 0; color: #dbe9f7; }
+    button { background: #0b5cad; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    footer { border-top: 3px solid #0b5cad !important; }
     table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
     th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #d5dbe1; }
     form.alta { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
@@ -16,8 +20,10 @@
   </style>
 </head>
 <body>
-  <h1>Herramientas de ciberseguridad</h1>
-  <p>Inventario del equipo de seguridad.</p>
+  <header class="banda">
+    <h1>Herramientas de ciberseguridad</h1>
+    <p>Inventario del equipo de seguridad.</p>
+  </header>
 
   <form class="alta" method="post" action="{{ url_for('crear') }}">
     <input name="nombre" placeholder="Nombre (p. ej. Nmap)" maxlength="80" required>
