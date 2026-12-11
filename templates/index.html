@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Herramientas de ciberseguridad</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1b2430; }
+    h1 { margin-bottom: .2rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #d5dbe1; }
+    form.alta { display: grid; gap: .5rem; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+    form.alta textarea, form.alta button { grid-column: 1 / -1; }
+    input, select, textarea, button { font: inherit; padding: .4rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #d5dbe1; color: #5b6773; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <h1>Herramientas de ciberseguridad</h1>
+  <p>Inventario del equipo de seguridad.</p>
+
+  <form class="alta" method="post" action="{{ url_for('crear') }}">
+    <input name="nombre" placeholder="Nombre (p. ej. Nmap)" maxlength="80" required>
+    <select name="categoria" required>
+      {% for c in categorias %}<option>{{ c }}</option>{% endfor %}
+    </select>
+    <textarea name="descripcion" placeholder="Descripción" maxlength="300"></textarea>
+    <button type="submit">Añadir herramienta</button>
+  </form>
+
+  <table>
+    <thead><tr><th>Nombre</th><th>Categoría</th><th>Descripción</th><th></th></tr></thead>
+    <tbody>
+      {% for h in herramientas %}
+      <tr>
+        <td>{{ h.nombre }}</td><td>{{ h.categoria }}</td><td>{{ h.descripcion }}</td>
+        <td><form method="post" action="{{ url_for('borrar', herramienta_id=h.id) }}"><button type="submit">Borrar</button></form></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">Todavía no hay herramientas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <footer>{{ autor }} · ASIR S&amp;S · DevSecOps 2026</footer>
+</body>
+</html>
