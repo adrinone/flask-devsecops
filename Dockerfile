@@ -3,6 +3,9 @@ FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
+LABEL org.opencontainers.image.source="https://github.com/adrinone/flask-devsecops" \
+      org.opencontainers.image.description="Inventario de herramientas de ciberseguridad (Flask)"
+
 WORKDIR /app
 
 # Usuario sin privilegios y carpeta para la base de datos
